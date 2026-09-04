@@ -94,6 +94,7 @@
   .hero{padding:72px 0 48px;position:relative;overflow:hidden}
   .hero::before{content:"";position:absolute;inset:-40% -20% auto -20%;height:120%;background:radial-gradient(60% 50% at 70% 30%,rgba(168,85,247,.20),transparent 60%),radial-gradient(40% 40% at 25% 70%,rgba(226,79,165,.12),transparent 60%);pointer-events:none}
   .hero .laco{opacity:.55}
+  @media (min-width:861px){.hero .laco{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 58%);mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 58%)}}
   .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
   .hero .wrap>*{min-width:0}
   @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero{padding-top:40px}}
@@ -319,7 +320,7 @@
 
 <main id="conteudo">
 <section class="hero" aria-labelledby="titulo">
-  <svg class="laco" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <svg class="laco" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <path class="a" d="M-40 420 C 260 380, 340 170, 600 300 S 940 110, 1240 200"/>
     <path class="b" d="M-40 230 C 260 270, 340 470, 600 340 S 940 530, 1240 440"/>
   </svg>
@@ -332,7 +333,7 @@
         <button class="btn btn-grad js-abrir" type="button">Quero acesso antecipado</button>
         <a class="btn btn-ghost" href="#casual-date">Os dois lados</a>
       </div>
-      <p class="hero-note">Em breve · sem anúncios · sem rastreador · 18+</p>
+      <p class="hero-note">Em breve · sem anúncios · sem rastreador de anúncio · 18+</p>
     </div>
 
     <div class="demo">
@@ -570,9 +571,9 @@
     <fieldset>
       <legend>Onde você vai usar?</legend>
       <div class="opcoes">
-        <label><input type="radio" name="plataforma" value="iphone" required>iPhone</label>
+        <label><input type="radio" name="plataforma" value="ios" required>iPhone</label>
         <label><input type="radio" name="plataforma" value="android">Android</label>
-        <label><input type="radio" name="plataforma" value="os-dois">Os dois</label>
+        <label><input type="radio" name="plataforma" value="ambos">Os dois</label>
       </div>
     </fieldset>
     <label class="consent"><input type="checkbox" name="consentimento" required><span>Topo receber o aviso de lançamento por e-mail. Dá pra sair da lista quando quiser. <a href="/privacidade">Política de Privacidade</a>.</span></label>
@@ -587,11 +588,12 @@
   'use strict';
 
   // ── onde os cadastros são guardados ────────────────────────────────────
-  // Firestore do próprio Vers (projeto vers-app-83ed4), coleção `lista_espera`,
+  // Firestore do próprio Vers (projeto vers-app-83ed4), coleção `lista_espera` (id = e-mail),
   // via API REST — sem SDK, sem rastreador. A chave abaixo é a chave pública
   // do Firebase (é normal ela aparecer no site); quem manda é a REGRA do
   // Firestore, que só permite CRIAR documentos com este formato exato.
-  var FIRESTORE = 'https://firestore.googleapis.com/v1/projects/vers-app-83ed4/databases/(default)/documents/lista_espera';
+  var BANCO = 'projects/vers-app-83ed4/databases/(default)';
+  var FIRESTORE = 'https://firestore.googleapis.com/v1/' + BANCO + '/documents:commit';
   var CHAVE = 'AIzaSyCqSEyCMUcXhepaSUZByv-y1BYg6JR9EMY';
 
   var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -673,7 +675,7 @@
       var valor = (email.value || '').trim().toLowerCase();
       var plat = form.querySelector('input[name=plataforma]:checked');
       var ok = form.querySelector('input[name=consentimento]').checked;
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor) || valor.length > 120) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor) || valor.length > 254 || valor.indexOf('/') !== -1) {
         email.setAttribute('aria-invalid', 'true'); email.focus();
         return erro('Esse e-mail não parece certo. Confere se tem o @ e o ponto — tipo <b>voce@exemplo.com</b>.');
       }
@@ -683,18 +685,30 @@
       botao.disabled = true; botao.setAttribute('aria-busy', 'true');
       var rotulo = botao.textContent; botao.textContent = 'Enviando…';
 
-      var corpo = { fields: {
-        email: { stringValue: valor },
-        plataforma: { stringValue: plat.value },
-        consentimento: { booleanValue: true },
-        origem: { stringValue: 'vers.love' },
-        criadoEm: { timestampValue: new Date().toISOString() }
-      } };
+      // Um e-mail = um documento (o id É o e-mail): o mesmo e-mail nunca entra
+      // duas vezes. A data vem do servidor (REQUEST_TIME), não do relógio de quem envia.
+      var corpo = { writes: [ {
+        update: {
+          name: BANCO + '/documents/lista_espera/' + valor,
+          fields: {
+            email: { stringValue: valor },
+            plataforma: { stringValue: plat.value },
+            consentimento: { booleanValue: true },
+            origem: { stringValue: 'site' }
+          }
+        },
+        updateTransforms: [ { fieldPath: 'criadoEm', setToServerValue: 'REQUEST_TIME' } ],
+        currentDocument: { exists: false }
+      } ] };
       fetch(FIRESTORE + '?key=' + CHAVE, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo)
       }).then(function(r){
-        if (!r.ok) throw new Error('http ' + r.status);
-        sucesso();
+        if (r.ok) { sucesso(); return; }
+        return r.text().then(function(t){
+          // já existe um documento com esse e-mail: a pessoa já está na lista
+          if (r.status === 409 || /ALREADY_EXISTS|FAILED_PRECONDITION/.test(t)) { sucesso(true); return; }
+          throw new Error('http ' + r.status);
+        });
       }).catch(function(){
         erro('Não consegui salvar agora. Tenta de novo em instantes — a gente já está cuidando disso.');
       }).then(function(){
@@ -702,10 +716,12 @@
       });
     });
 
-    function sucesso(){
+    function sucesso(jaEstava){
       var caixa = document.createElement('div');
       caixa.className = 'pronto'; caixa.setAttribute('role', 'status'); caixa.setAttribute('aria-live', 'polite'); caixa.tabIndex = -1;
-      caixa.innerHTML = '<b>Pronto. Quando o Vers abrir, você vai saber primeiro.</b><p>Guardamos só o seu e-mail e a plataforma. Nada de spam.</p>';
+      caixa.innerHTML = jaEstava
+        ? '<b>Você já está na lista.</b><p>Esse e-mail já foi cadastrado. Quando o Vers abrir, você vai saber primeiro.</p>'
+        : '<b>Pronto. Quando o Vers abrir, você vai saber primeiro.</b><p>Guardamos só o seu e-mail e a plataforma. Nada de spam.</p>';
       form.replaceWith(caixa);
       caixa.focus();
     }
