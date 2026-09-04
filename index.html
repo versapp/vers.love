@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vers — encontros LGBTQIA+, do seu jeito</title>
+<meta name="description" content="Vers é o app de encontros LGBTQIA+ feito no Brasil. Vers Casual e Vers Date no mesmo app, separados de verdade, sem anúncios e com privacidade em primeiro lugar. Em breve.">
+<link rel="canonical" href="https://vers.love/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vers">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://vers.love/">
+<meta property="og:title" content="Vers — encontros LGBTQIA+, do seu jeito">
+<meta property="og:description" content="Você é muitas vontades. Agora tem um app à altura. Vers Casual e Vers Date no mesmo app, sem anúncios, com privacidade em primeiro lugar. Feito no Brasil.">
+<meta property="og:image" content="https://vers.love/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo do Vers: duas pétalas, rosa e roxa, e o nome vers em degradê.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vers — encontros LGBTQIA+, do seu jeito">
+<meta name="twitter:description" content="Você é muitas vontades. Agora tem um app à altura. Vers Casual e Vers Date no mesmo app, sem anúncios, com privacidade em primeiro lugar. Feito no Brasil.">
+<meta name="twitter:image" content="https://vers.love/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<style>
+  :root{
+    --fundo:#000;--sup:#121014;--sup2:#1B1820;--grafite:#1C1A21;
+    --borda:rgba(255,255,255,.08);--texto:#F6F1F7;--sub:#9A8CA6;--fraco:#8A7F9C;
+    --lilas:#C9A6F5;--roxo:#B872F9;--g1:#A855F7;--g2:#E24FA5;
+    --grad:linear-gradient(90deg,#A855F7,#E24FA5);
+    /* degradê dos botões: um fio mais escuro para o texto branco fechar AA (≥4,5:1) */
+    --grad-btn:linear-gradient(90deg,#9540E8,#D33F98);
+    --max:1120px;--r:20px;--dur:.5s;--ease:cubic-bezier(.2,.7,.2,1);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fundo);color:var(--texto);font-family:'Outfit',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--roxo);outline-offset:3px;border-radius:8px}
+  .skip{position:absolute;left:16px;top:-60px;background:var(--sup2);color:var(--texto);padding:10px 14px;border-radius:10px;z-index:50;font-weight:600}
+  .skip:focus{top:12px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--roxo)}
+  h1,h2,h3{margin:0;text-wrap:balance;font-weight:700;letter-spacing:-.02em;line-height:1.08}
+  h1{font-size:clamp(36px,5.2vw,60px);font-weight:800;line-height:1.04}
+  h2{font-size:clamp(28px,3.8vw,42px)}
+  h3{font-size:20px}
+  p{margin:0}
+  .sub b{color:var(--texto);font-weight:600}
+  .sub{color:var(--sub);font-size:clamp(17px,1.5vw,19px);max-width:36em}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ico{display:block;flex:none}
+
+  /* cabeçalho */
+  header.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--borda)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .marca{display:flex;align-items:center;gap:9px;font-weight:700;font-size:24px;letter-spacing:-.02em;line-height:1}
+  .marca .ico{width:13px;height:30px}
+  nav{display:flex;gap:28px;font-size:15px;color:var(--sub)}
+  nav a{padding:6px 2px;border-radius:6px;white-space:nowrap;transition:color .15s ease}
+  nav a:hover{color:var(--texto)}
+  @media (max-width:900px){nav{display:none}}
+
+  /* botões */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap;transition:transform .15s var(--ease),box-shadow .15s var(--ease),opacity .15s ease;will-change:transform}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:scale(.97)}
+  .btn-grad{background:var(--grad-btn);color:#fff;box-shadow:0 8px 22px rgba(168,85,247,.38)}
+  .btn-grad:hover{box-shadow:0 12px 28px rgba(168,85,247,.5)}
+  .btn-ghost{background:var(--sup);color:var(--texto);border:1.5px solid rgba(184,114,249,.45)}
+  .btn-sm{height:40px;padding:0 18px;font-size:14px;box-shadow:none}
+
+  /* hero */
+  .hero{padding:72px 0 48px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-40% -20% auto -20%;height:120%;background:radial-gradient(60% 50% at 70% 30%,rgba(168,85,247,.22),transparent 60%),radial-gradient(40% 40% at 25% 70%,rgba(226,79,165,.14),transparent 60%);pointer-events:none}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .hero .wrap>*{min-width:0}
+  @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:40px}.hero{padding-top:44px}}
+  .hero-copy{display:grid;gap:22px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .hero-note{color:var(--fraco);font-size:14px}
+  .mundos-pill{display:inline-flex;align-items:center;gap:8px;background:var(--sup);border:1px solid var(--borda);border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;color:var(--sub);max-width:100%;width:max-content}
+  .mundos-pill b{color:var(--texto);font-weight:600;white-space:nowrap}
+  .mundos-pill .resto{white-space:nowrap}
+  @media (max-width:420px){.mundos-pill .resto{display:none}}
+  .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--grad)}
+
+  /* celular desenhado — proporções do app (frame 440): barra 98, opção 400×58 r14, botão r999 */
+  .phone-wrap{display:flex;justify-content:center}
+  .phone{--k:.72;width:calc(440px*var(--k));height:calc(956px*var(--k)*.62);border-radius:calc(58px*var(--k));background:#0A0A0D;border:2px solid #26222C;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 8px #050507,0 0 60px rgba(168,85,247,.18);position:relative;overflow:hidden}
+  @media (max-width:380px){.phone{--k:.62}}
+  .scr{position:absolute;inset:0;background:#000;display:flex;flex-direction:column}
+  .ilha{position:absolute;top:calc(14px*var(--k));left:50%;transform:translateX(-50%);width:calc(126px*var(--k));height:calc(37px*var(--k));border-radius:999px;background:#0A0A0D;z-index:2}
+  .scr .st{position:absolute;top:calc(22px*var(--k));left:calc(40px*var(--k));font-weight:600;font-size:calc(17px*var(--k))}
+  .barra{height:calc(98px*var(--k));display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(10px*var(--k));border-bottom:1px solid var(--borda)}
+  .barra .cab{display:flex;align-items:center;gap:calc(8px*var(--k));font-weight:700;font-size:calc(24px*var(--k))}
+  .barra .ico{width:calc(12px*var(--k));height:calc(28px*var(--k))}
+  .miolo{padding:calc(24px*var(--k)) calc(20px*var(--k)) calc(20px*var(--k));display:flex;flex-direction:column;gap:calc(12px*var(--k));flex:1}
+  .scr h4{margin:0;font-size:calc(28px*var(--k));font-weight:700;letter-spacing:-.02em;line-height:1.1}
+  .scr .ps{color:var(--sub);font-size:calc(15px*var(--k));margin-bottom:calc(6px*var(--k))}
+  .mundo{height:calc(58px*var(--k));border-radius:calc(14px*var(--k));background:var(--grafite);padding:0 calc(16px*var(--k));display:flex;align-items:center;gap:calc(12px*var(--k));border:1.5px solid transparent}
+  .mundo.sel{border-color:rgba(184,114,249,.55);background:#221E2A}
+  .mundo .n{font-weight:600;font-size:calc(17px*var(--k));flex:1}
+  .mundo .d{color:var(--sub);font-size:calc(13px*var(--k));display:block;font-weight:400}
+  .mundo .chk{width:calc(22px*var(--k));height:calc(22px*var(--k));border-radius:50%;border:1.5px solid rgba(255,255,255,.25);position:relative;flex:none}
+  .mundo.sel .chk{border:0;background:linear-gradient(135deg,#EC4899,#A855F7)}
+  .mundo.sel .chk::after{content:"";position:absolute;left:36%;top:18%;width:22%;height:45%;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .scr .nota{display:flex;gap:calc(8px*var(--k));align-items:center;color:var(--sub);font-size:calc(12px*var(--k));background:var(--sup);border-radius:calc(12px*var(--k));padding:calc(10px*var(--k)) calc(12px*var(--k))}
+  .scr .ir{margin-top:auto;height:calc(56px*var(--k));border-radius:999px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:calc(17px*var(--k));color:#fff;box-shadow:0 8px 22px rgba(168,85,247,.45)}
+
+  /* seções */
+  section{padding:88px 0}
+  @media (max-width:640px){section{padding:56px 0}}
+  .sec-head{display:grid;gap:14px;max-width:44em;margin-bottom:40px}
+  .dois{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .dois>*{min-width:0}
+  @media (max-width:760px){.dois{grid-template-columns:1fr}}
+  .mundo-card{border-radius:var(--r);padding:32px;background:var(--sup);border:1px solid var(--borda);display:grid;gap:18px;position:relative;overflow:hidden;align-content:start;transition:border-color .2s ease,transform .3s var(--ease)}
+  .mundo-card:hover{border-color:rgba(184,114,249,.35);transform:translateY(-2px)}
+  .mundo-card::after{content:"";position:absolute;right:-30%;bottom:-50%;width:70%;aspect-ratio:1;border-radius:50%;filter:blur(40px);opacity:.35;pointer-events:none}
+  .mundo-card.casual::after{background:#E24FA5}
+  .mundo-card.date::after{background:#A855F7}
+  .mundo-card .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+  .mundo-card h3{font-size:30px;letter-spacing:-.02em}
+  .mundo-card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--sub);font-size:16px}
+  .mundo-card li{display:flex;gap:10px;align-items:flex-start}
+  .mundo-card li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--grad);margin-top:9px}
+  .mundo-card .frase{color:var(--texto);font-size:18px;font-weight:500}
+  @media (max-width:640px){.mundo-card{padding:24px}.mundo-card h3{font-size:26px}}
+  .priv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .priv>*{min-width:0}
+  @media (max-width:900px){.priv{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.priv{grid-template-columns:1fr}}
+  .priv article{background:var(--sup);border-radius:16px;padding:22px;display:grid;gap:10px;border:1px solid var(--borda);align-content:start;transition:border-color .2s ease}
+  .priv article:hover{border-color:rgba(184,114,249,.35)}
+  .priv .ic{width:40px;height:40px;border-radius:12px;background:rgba(184,114,249,.14);display:grid;place-items:center;color:var(--roxo)}
+  .priv h3{font-size:18px}
+  .priv p{color:var(--sub);font-size:15px}
+  .trava{display:inline-flex;align-items:center;gap:8px;background:var(--sup2);border-radius:999px;padding:4px 10px 4px 4px;font-size:13px;color:var(--texto);width:max-content}
+  .trava i{width:34px;height:20px;border-radius:10px;background:var(--roxo);position:relative;display:inline-block}
+  .trava i::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+  .gente{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .gente>*{min-width:0}
+  @media (max-width:860px){.gente{grid-template-columns:1fr}}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--sup);border:1px solid var(--borda);border-radius:999px;padding:8px 14px;font-size:14px;color:#C6BCCE}
+  .chip.on{background:rgba(184,114,249,.85);color:#140F1A;font-weight:600;border-color:transparent}
+  .cta{border-radius:28px;background:var(--sup);border:1px solid var(--borda);padding:48px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;position:relative;overflow:hidden}
+  .cta>*{min-width:0}
+  .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 100% 50%,rgba(168,85,247,.25),transparent 70%);pointer-events:none}
+  @media (max-width:760px){.cta{grid-template-columns:1fr;padding:28px 22px}}
+  .cta h2{font-size:clamp(26px,3.6vw,38px)}
+  .cta .acoes{display:grid;gap:12px;justify-items:start;position:relative}
+  .cta .lojas{display:flex;gap:10px;flex-wrap:wrap;color:var(--sub);font-size:14px;align-items:center}
+  .lojas span{border:1px solid var(--borda);border-radius:10px;padding:8px 12px}
+  footer{border-top:1px solid var(--borda);padding:40px 0 56px;color:var(--sub);font-size:14px}
+  footer .wrap{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+  footer .wrap>*{min-width:0}
+  @media (max-width:640px){footer .wrap{grid-template-columns:1fr}}
+  footer .links{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+  footer .links a:hover{color:var(--texto)}
+  footer .links .breve{color:var(--fraco);border:1px dashed rgba(255,255,255,.14);border-radius:8px;padding:3px 8px;font-size:13px}
+  footer .mini{color:var(--fraco);font-size:13px;margin-top:10px;max-width:44em}
+
+  /* micro-animações — só para quem não pediu menos movimento */
+  @media (prefers-reduced-motion:no-preference){
+    .rev{opacity:0;transform:translateY(14px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+    .rev.in{opacity:1;transform:none}
+    .hero-copy>*{opacity:0;transform:translateY(10px);animation:sobe .6s var(--ease) forwards}
+    .hero-copy>*:nth-child(1){animation-delay:.05s}.hero-copy>*:nth-child(2){animation-delay:.12s}.hero-copy>*:nth-child(3){animation-delay:.2s}.hero-copy>*:nth-child(4){animation-delay:.28s}.hero-copy>*:nth-child(5){animation-delay:.36s}
+    .phone{animation:flutua 7s ease-in-out infinite}
+    @keyframes sobe{to{opacity:1;transform:none}}
+    @keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="pet-rosa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E24FA5"/><stop offset="1" stop-color="#B84CA6"/></linearGradient>
+    <linearGradient id="pet-roxa" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9B54DA"/><stop offset="1" stop-color="#7A3F92"/></linearGradient>
+    <path id="pet" d="M18.7 98.8C18.0 98.2 16.8 97.0 15.9 96.3C-1.5 80.6 -4.7 56.3 7.7 33.1C13.3 22.5 24.4 8.9 33.7 1.1L35.0 0.0L35.5 1.8C42.5 25.7 38.6 58.8 25.3 89.3C23.2 94.0 20.3 100.0 20.1 100.0C20.1 100.0 19.4 99.5 18.7 98.8Z"/>
+    <symbol id="petalas" viewBox="8 0 44 200">
+      <use href="#pet" transform="translate(10.5,0)" fill="url(#pet-rosa)"/>
+      <use href="#pet" transform="rotate(180 30 100) translate(10.5,0)" fill="url(#pet-roxa)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#" aria-label="Vers, início"><svg class="ico" aria-hidden="true"><use href="#petalas"/></svg><span class="grad-text">vers</span></a>
+    <nav aria-label="Seções">
+      <a href="#casual-date">Os dois lados</a>
+      <a href="#privacidade">Privacidade</a>
+      <a href="#gente">Feito pra gente</a>
+      <a href="#avise">Me avisa</a>
+    </nav>
+    <a class="btn btn-grad btn-sm" href="#avise">Me avisa</a>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="hero" aria-labelledby="titulo">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="mundos-pill"><span class="dot"></span><b>Vers Casual</b> · <b>Vers Date</b><span class="resto"> — num app só</span></span>
+      <h1 id="titulo">Você é <span class="grad-text">muitas vontades</span>. Agora tem um app à altura.</h1>
+      <p class="sub">O Vers é o app de encontros LGBTQIA+ feito no Brasil que entende uma coisa simples: a gente não é uma coisa só. Tem dia de querer leveza. Tem dia de querer alguém pra ficar. E não existe versão errada de você.</p>
+      <div class="hero-cta">
+        <a class="btn btn-grad" href="#avise">Me avisa quando abrir</a>
+        <a class="btn btn-ghost" href="#casual-date">Os dois lados</a>
+      </div>
+      <p class="hero-note">Em breve · sem anúncios · sem rastreador · 18+</p>
+    </div>
+    <div class="phone-wrap" aria-hidden="true">
+      <div class="phone">
+        <div class="ilha"></div>
+        <div class="scr">
+          <span class="st">9:41</span>
+          <div class="barra"><div class="cab"><svg class="ico"><use href="#petalas"/></svg><span class="grad-text">vers</span></div></div>
+          <div class="miolo">
+            <h4>O que você tá a fim hoje?</h4>
+            <p class="ps">Amanhã pode ser outro.</p>
+            <div class="mundo sel"><span class="n">Vers Casual<span class="d">Explorar, curtir, conversar.</span></span><span class="chk"></span></div>
+            <div class="mundo"><span class="n">Vers Date<span class="d">Um perfil por vez, com calma.</span></span><span class="chk"></span></div>
+            <div class="nota"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Sua localização é aproximada (~1 km). Sempre.</div>
+            <div class="ir">Entrar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="casual-date" aria-labelledby="t-mundos">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="eyebrow">Dois lados, nenhum acima do outro</span>
+      <h2 id="t-mundos">O que você tá a fim hoje? Amanhã pode ser outro.</h2>
+      <p class="sub">Por isso o Vers tem dois lados. O <b>Vers Casual</b>: discreto, direto, pra todos os gostos. O <b>Vers Date</b>: pra quando o que você quer é compromisso. Os dois no mesmo app, separados de verdade — o que acontece num não aparece no outro — e você troca quando quiser, sem explicar nada a ninguém.</p>
+    </div>
+    <div class="dois">
+      <article class="mundo-card casual rev">
+        <span class="tag">Discreto, pra todos os gostos</span>
+        <h3>Vers Casual</h3>
+        <p class="frase">Explorar quem está perto, agora.</p>
+        <ul>
+          <li>Grade de perfis por distância, com filtros do seu jeito</li>
+          <li>Foguinho pra mostrar interesse, conversa quando rola dos dois lados</li>
+          <li>Modo Anônimo: você vê, ninguém te vê — até você querer</li>
+          <li>Álbum privado que você libera pessoa por pessoa</li>
+        </ul>
+      </article>
+      <article class="mundo-card date rev">
+        <span class="tag">Pra quando você quer compromisso</span>
+        <h3>Vers Date</h3>
+        <p class="frase">Um perfil por vez, com calma.</p>
+        <ul>
+          <li>Perfil completo: quem você é, o que busca, seu melhor dia pra um date</li>
+          <li>Foto com o rosto à mostra — aqui todo mundo se apresenta</li>
+          <li>Baralho de perfis: curtiu, passou, deu match</li>
+          <li>Conversas só entre quem se curtiu</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="privacidade" aria-labelledby="t-priv">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="eyebrow">Privacidade em primeiro lugar</span>
+      <h2 id="t-priv">Privacidade não é recurso. É respeito.</h2>
+      <p class="sub">Aqui você se mostra na medida que quiser, só pra quem quiser. Cada informação tem a própria trava, e nada sai do seu celular sem você saber.</p>
+    </div>
+    <div class="priv">
+      <article class="rev">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></div>
+        <h3>Modo Anônimo</h3>
+        <p>Navega sem aparecer pra ninguém. Você decide quando se revelar, e pra quem.</p>
+      </article>
+      <article class="rev">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Cada informação tem sua trava</h3>
+        <p>Idade, gênero, orientação, filhos, religião: você responde e escolhe se mostra.</p>
+        <span class="trava"><i></i>Mostrar no perfil</span>
+      </article>
+      <article class="rev">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Localização aproximada</h3>
+        <p>Sua posição é arredondada pra ~1 km antes de sair do celular. Ninguém vê sua rua.</p>
+      </article>
+      <article class="rev">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l14.14 14.14"/></svg></div>
+        <h3>Bloqueio e denúncia a dois toques</h3>
+        <p>Em qualquer perfil e em qualquer conversa. Quem você bloqueia some — e nunca fica sabendo.</p>
+      </article>
+      <article class="rev">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+        <h3>Suas fotos, no seu cofre</h3>
+        <p>Só a foto que você subiu aparece. Você enquadra, escolhe o que mostra, e ninguém vê a original.</p>
+      </article>
+      <article class="rev">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Chega de comercial no meio do caminho</h3>
+        <p>Você abre um perfil e vê o perfil — não um anúncio de jogo. O Vers não vende sua atenção nem seus dados: sem propaganda, sem rastreador, nem no app nem neste site.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="gente" aria-labelledby="t-gente">
+  <div class="wrap gente">
+    <div class="sec-head rev" style="margin:0">
+      <span class="eyebrow">Feito pra gente</span>
+      <h2 id="t-gente">Feito por gente da nossa comunidade, com as nossas palavras.</h2>
+      <p class="sub">Pronomes, gêneros, orientações e tribos em português de verdade, sem caixinha que não cabe. Se faltar a sua, você sugere de dentro do app — e a gente escuta.</p>
+    </div>
+    <div class="chips rev" role="list" aria-label="Exemplos de opções do perfil">
+      <span class="chip on" role="listitem">Ele/Dele</span><span class="chip" role="listitem">Ela/Dela</span><span class="chip on" role="listitem">Elu/Delu</span><span class="chip" role="listitem">Eles/Deles</span>
+      <span class="chip" role="listitem">Homem cis</span><span class="chip on" role="listitem">Homem trans</span><span class="chip" role="listitem">Mulher trans</span><span class="chip" role="listitem">Travesti</span><span class="chip" role="listitem">Não-binárie</span>
+      <span class="chip on" role="listitem">Gay</span><span class="chip" role="listitem">Bissexual</span><span class="chip" role="listitem">Pansexual</span><span class="chip" role="listitem">Queer</span><span class="chip" role="listitem">Assexual</span>
+      <span class="chip" role="listitem">#Urso</span><span class="chip on" role="listitem">#Twink</span><span class="chip" role="listitem">#Discreto</span><span class="chip" role="listitem">#Maduro</span><span class="chip" role="listitem">Prefiro não dizer</span>
+    </div>
+  </div>
+</section>
+
+<section id="avise" aria-labelledby="t-avise">
+  <div class="wrap">
+    <div class="cta rev">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow">Vem aí</span>
+        <h2 id="t-avise">Quer ser das primeiras pessoas a entrar?</h2>
+        <p class="sub">Manda um oi. A gente te avisa quando o Vers abrir as portas — sem spam, sem lista vendida, sem enrolação.</p>
+      </div>
+      <div class="acoes">
+        <a class="btn btn-grad" href="mailto:hello@versdate.com?subject=Me%20avisa%20quando%20o%20Vers%20lan%C3%A7ar&body=Oi!%20Quero%20ser%20avisado%20no%20lan%C3%A7amento%20do%20Vers.">Me avisa quando abrir</a>
+        <div class="lojas"><span>iPhone primeiro</span><span>Android depois</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="marca" style="font-size:20px"><svg class="ico" style="width:11px;height:25px" aria-hidden="true"><use href="#petalas"/></svg><span class="grad-text">vers</span></div>
+      <p class="mini">Vers é um app de encontros para pessoas LGBTQIA+, feito no Brasil. Para maiores de 18 anos. © 2026 Vers.</p>
+    </div>
+    <div class="links">
+      <a href="https://versapp.github.io/vers-legal/termos-de-uso.html">Termos de Uso</a>
+      <a href="https://versapp.github.io/vers-legal/politica-de-privacidade.html">Política de Privacidade</a>
+      <a href="mailto:hello@versdate.com">hello@versdate.com</a>
+      <span class="breve" aria-label="Instagram em breve">Instagram · em breve</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // revela as seções ao rolar; sem dependências; respeita quem pediu menos movimento
+  (function(){
+    var pede=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var els=document.querySelectorAll('.rev');
+    if(pede||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(e){io.observe(e)});
+  })();
+</script>
+</body>
+</html>
