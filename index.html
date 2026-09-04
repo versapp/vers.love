@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vers — encontros LGBTQIA+, do seu jeito</title>
-<meta name="description" content="Vers é o app de encontros LGBTQIA+ feito no Brasil. Vers Casual e Vers Date no mesmo app, separados de verdade, sem anúncios e com privacidade em primeiro lugar. Em breve.">
+<meta name="description" content="Vers é o app de encontros LGBTQIA+ feito no Brasil com dois lados que não se misturam: Casual e Date, no mesmo app. Sem anúncios, com privacidade em primeiro lugar. Em breve.">
 <link rel="canonical" href="https://vers.love/">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -32,8 +32,9 @@
 <style>
   :root{
     --fundo:#000;--sup:#121014;--sup2:#1B1820;--grafite:#1C1A21;
-    --borda:rgba(255,255,255,.08);--texto:#F6F1F7;--sub:#9A8CA6;--fraco:#8A7F9C;
+    --borda:rgba(255,255,255,.09);--texto:#F6F1F7;--sub:#AA9DB6;--fraco:#9C91AB;
     --lilas:#C9A6F5;--roxo:#B872F9;--g1:#A855F7;--g2:#E24FA5;
+    --erro:#FF8A9E;--ok:#8BE0B0;
     --grad:linear-gradient(90deg,#A855F7,#E24FA5);
     /* degradê dos botões: um fio mais escuro para o texto branco fechar AA (≥4,5:1) */
     --grad-btn:linear-gradient(90deg,#9540E8,#D33F98);
@@ -58,32 +59,44 @@
   .sub{color:var(--sub);font-size:clamp(17px,1.5vw,19px);max-width:36em}
   .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .ico{display:block;flex:none}
+  .vis-oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* assinatura visual: duas linhas que se alternam (Casual e Date) */
+  .laco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .laco path{fill:none;stroke-width:1.6;stroke-linecap:round}
+  .laco .a{stroke:url(#laco-rosa)}
+  .laco .b{stroke:url(#laco-roxo)}
+  .divisor{display:flex;justify-content:center;padding:0 0 8px}
+  .divisor svg{width:160px;height:28px;display:block;opacity:.9}
+  .divisor path{fill:none;stroke-width:1.8;stroke-linecap:round}
 
   /* cabeçalho */
   header.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--borda)}
   .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-  .marca{display:flex;align-items:center;gap:9px;font-weight:700;font-size:24px;letter-spacing:-.02em;line-height:1}
+  .marca{display:flex;align-items:center;gap:9px;font-weight:700;font-size:24px;letter-spacing:-.02em;line-height:1;min-height:44px}
   .marca .ico{width:13px;height:30px}
-  nav{display:flex;gap:28px;font-size:15px;color:var(--sub)}
-  nav a{padding:6px 2px;border-radius:6px;white-space:nowrap;transition:color .15s ease}
+  nav{display:flex;gap:18px;font-size:15px;color:var(--sub)}
+  nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;border-radius:8px;white-space:nowrap;transition:color .15s ease}
   nav a:hover{color:var(--texto)}
   @media (max-width:900px){nav{display:none}}
 
   /* botões */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap;transition:transform .15s var(--ease),box-shadow .15s var(--ease),opacity .15s ease;will-change:transform}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;font-family:inherit;border:0;cursor:pointer;white-space:nowrap;transition:transform .15s var(--ease),box-shadow .15s var(--ease),opacity .15s ease}
   .btn:hover{transform:translateY(-1px)}
   .btn:active{transform:scale(.97)}
+  .btn[disabled]{opacity:.7;cursor:progress;transform:none}
   .btn-grad{background:var(--grad-btn);color:#fff;box-shadow:0 8px 22px rgba(168,85,247,.38)}
   .btn-grad:hover{box-shadow:0 12px 28px rgba(168,85,247,.5)}
   .btn-ghost{background:var(--sup);color:var(--texto);border:1.5px solid rgba(184,114,249,.45)}
-  .btn-sm{height:40px;padding:0 18px;font-size:14px;box-shadow:none}
+  .btn-sm{min-height:44px;padding:0 18px;font-size:14px;box-shadow:none}
 
   /* hero */
   .hero{padding:72px 0 48px;position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:-40% -20% auto -20%;height:120%;background:radial-gradient(60% 50% at 70% 30%,rgba(168,85,247,.22),transparent 60%),radial-gradient(40% 40% at 25% 70%,rgba(226,79,165,.14),transparent 60%);pointer-events:none}
+  .hero::before{content:"";position:absolute;inset:-40% -20% auto -20%;height:120%;background:radial-gradient(60% 50% at 70% 30%,rgba(168,85,247,.20),transparent 60%),radial-gradient(40% 40% at 25% 70%,rgba(226,79,165,.12),transparent 60%);pointer-events:none}
+  .hero .laco{opacity:.55}
   .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
   .hero .wrap>*{min-width:0}
-  @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:40px}.hero{padding-top:44px}}
+  @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero{padding-top:40px}}
   .hero-copy{display:grid;gap:22px}
   .hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
   .hero-note{color:var(--fraco);font-size:14px}
@@ -94,16 +107,20 @@
   .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--grad)}
 
   /* celular desenhado — proporções do app (frame 440): barra 98, opção 400×58 r14, botão r999 */
+  .demo{display:grid;justify-items:center;gap:14px}
   .phone-wrap{display:flex;justify-content:center}
-  .phone{--k:.72;width:calc(440px*var(--k));height:calc(956px*var(--k)*.62);border-radius:calc(58px*var(--k));background:#0A0A0D;border:2px solid #26222C;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 8px #050507,0 0 60px rgba(168,85,247,.18);position:relative;overflow:hidden}
-  @media (max-width:380px){.phone{--k:.62}}
+  .phone{--k:.72;width:calc(440px*var(--k));height:calc(956px*var(--k)*.66);border-radius:calc(58px*var(--k));background:#0A0A0D;border:2px solid #26222C;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 8px #050507,0 0 60px rgba(168,85,247,.18);position:relative;overflow:hidden}
+  @media (max-width:400px){.phone{--k:.64}}
+  @media (max-width:360px){.phone{--k:.58}}
   .scr{position:absolute;inset:0;background:#000;display:flex;flex-direction:column}
   .ilha{position:absolute;top:calc(14px*var(--k));left:50%;transform:translateX(-50%);width:calc(126px*var(--k));height:calc(37px*var(--k));border-radius:999px;background:#0A0A0D;z-index:2}
-  .scr .st{position:absolute;top:calc(22px*var(--k));left:calc(40px*var(--k));font-weight:600;font-size:calc(17px*var(--k))}
-  .barra{height:calc(98px*var(--k));display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(10px*var(--k));border-bottom:1px solid var(--borda)}
+  .scr .st{position:absolute;top:calc(22px*var(--k));left:calc(40px*var(--k));font-weight:600;font-size:calc(17px*var(--k));z-index:2}
+  .barra{height:calc(98px*var(--k));display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(10px*var(--k));border-bottom:1px solid var(--borda);position:relative}
   .barra .cab{display:flex;align-items:center;gap:calc(8px*var(--k));font-weight:700;font-size:calc(24px*var(--k))}
   .barra .ico{width:calc(12px*var(--k));height:calc(28px*var(--k))}
-  .miolo{padding:calc(24px*var(--k)) calc(20px*var(--k)) calc(20px*var(--k));display:flex;flex-direction:column;gap:calc(12px*var(--k));flex:1}
+  .barra .lado{position:absolute;right:calc(18px*var(--k));bottom:calc(12px*var(--k));font-size:calc(12px*var(--k));font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);display:flex;gap:calc(6px*var(--k))}
+  .barra .lado b{color:var(--texto)}
+  .miolo{padding:calc(20px*var(--k)) calc(20px*var(--k)) calc(20px*var(--k));display:flex;flex-direction:column;gap:calc(12px*var(--k));flex:1;min-height:0}
   .scr h4{margin:0;font-size:calc(28px*var(--k));font-weight:700;letter-spacing:-.02em;line-height:1.1}
   .scr .ps{color:var(--sub);font-size:calc(15px*var(--k));margin-bottom:calc(6px*var(--k))}
   .mundo{height:calc(58px*var(--k));border-radius:calc(14px*var(--k));background:var(--grafite);padding:0 calc(16px*var(--k));display:flex;align-items:center;gap:calc(12px*var(--k));border:1.5px solid transparent}
@@ -115,6 +132,50 @@
   .mundo.sel .chk::after{content:"";position:absolute;left:36%;top:18%;width:22%;height:45%;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
   .scr .nota{display:flex;gap:calc(8px*var(--k));align-items:center;color:var(--sub);font-size:calc(12px*var(--k));background:var(--sup);border-radius:calc(12px*var(--k));padding:calc(10px*var(--k)) calc(12px*var(--k))}
   .scr .ir{margin-top:auto;height:calc(56px*var(--k));border-radius:999px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:calc(17px*var(--k));color:#fff;box-shadow:0 8px 22px rgba(168,85,247,.45)}
+  .tela[hidden]{display:none}
+  /* tela 2: grade do Casual */
+  .filtros{display:flex;gap:calc(8px*var(--k));flex-wrap:wrap}
+  .filtros span{font-size:calc(12px*var(--k));padding:calc(6px*var(--k)) calc(10px*var(--k));border-radius:999px;background:var(--grafite);color:var(--sub)}
+  .filtros span.on{background:rgba(184,114,249,.85);color:#140F1A;font-weight:600}
+  .grade{display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(8px*var(--k))}
+  .tile{aspect-ratio:1/1.15;border-radius:calc(12px*var(--k));position:relative;overflow:hidden;background:var(--grafite)}
+  .tile i{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 34%,rgba(255,255,255,.14),transparent 62%),linear-gradient(180deg,rgba(168,85,247,.10),rgba(226,79,165,.22));}
+  .tile i::after{content:"";position:absolute;left:50%;top:26%;width:34%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:rgba(255,255,255,.10)}
+  .tile i::before{content:"";position:absolute;left:50%;top:62%;width:66%;height:48%;border-radius:50% 50% 0 0;transform:translateX(-50%);background:rgba(255,255,255,.09)}
+  .tile .anon i::after,.tile .anon i::before{display:none}
+  .tile.anon i{background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 4px,transparent 4px 9px),var(--grafite)}
+  .tile s{position:absolute;left:calc(8px*var(--k));bottom:calc(6px*var(--k));font-size:calc(11px*var(--k));text-decoration:none;color:var(--texto);font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  .tile s em{font-style:normal;color:var(--sub);font-weight:400}
+  .tile .pt{position:absolute;right:calc(7px*var(--k));top:calc(7px*var(--k));width:calc(8px*var(--k));height:calc(8px*var(--k));border-radius:50%;background:var(--ok)}
+  /* tela 3: perfil do Date */
+  .foto{height:calc(190px*var(--k));border-radius:calc(16px*var(--k));position:relative;overflow:hidden;background:linear-gradient(160deg,#2A1E3A,#121014 70%)}
+  .foto::before{content:"";position:absolute;left:50%;top:22%;width:26%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:rgba(255,255,255,.12)}
+  .foto::after{content:"";position:absolute;left:50%;top:54%;width:58%;height:60%;border-radius:50% 50% 0 0;transform:translateX(-50%);background:rgba(255,255,255,.10)}
+  .foto .nm{position:absolute;left:calc(14px*var(--k));bottom:calc(12px*var(--k));font-weight:700;font-size:calc(18px*var(--k));text-shadow:0 1px 8px rgba(0,0,0,.8)}
+  .foto .nm em{font-style:normal;font-weight:400;color:var(--sub);font-size:calc(13px*var(--k));display:block}
+  .basico{font-size:calc(11px*var(--k));letter-spacing:.12em;text-transform:uppercase;color:var(--roxo);font-weight:600}
+  .campos{display:grid;grid-template-columns:1fr 1fr;gap:calc(8px*var(--k))}
+  .campos div{background:var(--grafite);border-radius:calc(10px*var(--k));padding:calc(8px*var(--k)) calc(10px*var(--k));font-size:calc(12px*var(--k));font-weight:600}
+  .campos div small{display:block;font-weight:400;color:var(--sub);font-size:calc(10px*var(--k));letter-spacing:.06em;text-transform:uppercase}
+  .acoes-date{display:flex;gap:calc(10px*var(--k));margin-top:auto}
+  .acoes-date span{flex:1;height:calc(48px*var(--k));border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:calc(14px*var(--k));font-weight:600;background:var(--grafite);color:var(--sub)}
+  .acoes-date span.c{background:var(--grad);color:#fff}
+  /* tela 4: privacidade */
+  .lin{display:flex;align-items:center;justify-content:space-between;gap:calc(10px*var(--k));background:var(--grafite);border-radius:calc(12px*var(--k));padding:calc(11px*var(--k)) calc(12px*var(--k));font-size:calc(13px*var(--k));font-weight:600}
+  .lin small{display:block;color:var(--sub);font-weight:400;font-size:calc(11px*var(--k))}
+  .tg{flex:none;width:calc(38px*var(--k));height:calc(22px*var(--k));border-radius:999px;background:rgba(255,255,255,.14);position:relative}
+  .tg::after{content:"";position:absolute;top:calc(2px*var(--k));left:calc(2px*var(--k));width:calc(18px*var(--k));height:calc(18px*var(--k));border-radius:50%;background:#fff}
+  .tg.on{background:var(--roxo)}
+  .tg.on::after{left:auto;right:calc(2px*var(--k))}
+  /* controles da demonstração */
+  .ctl{display:flex;align-items:center;gap:8px}
+  .ctl button{font-family:inherit;background:var(--sup);border:1px solid var(--borda);color:var(--texto);min-width:44px;min-height:44px;border-radius:999px;cursor:pointer;font-size:18px;display:grid;place-items:center}
+  .ctl button:hover{border-color:rgba(184,114,249,.5)}
+  .pontos{display:flex;gap:6px;padding:0;margin:0;list-style:none}
+  .pontos button{min-width:44px;min-height:44px;background:transparent;border:0;display:grid;place-items:center;cursor:pointer;padding:0}
+  .pontos button i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);transition:transform .2s var(--ease),background .2s ease}
+  .pontos button[aria-selected="true"] i{background:var(--grad);transform:scale(1.35);box-shadow:0 0 0 3px rgba(184,114,249,.25)}
+  .legenda{font-size:14px;color:var(--sub);text-align:center;min-height:22px}
 
   /* seções */
   section{padding:88px 0}
@@ -125,7 +186,7 @@
   @media (max-width:760px){.dois{grid-template-columns:1fr}}
   .mundo-card{border-radius:var(--r);padding:32px;background:var(--sup);border:1px solid var(--borda);display:grid;gap:18px;position:relative;overflow:hidden;align-content:start;transition:border-color .2s ease,transform .3s var(--ease)}
   .mundo-card:hover{border-color:rgba(184,114,249,.35);transform:translateY(-2px)}
-  .mundo-card::after{content:"";position:absolute;right:-30%;bottom:-50%;width:70%;aspect-ratio:1;border-radius:50%;filter:blur(40px);opacity:.35;pointer-events:none}
+  .mundo-card::after{content:"";position:absolute;right:-30%;bottom:-50%;width:70%;aspect-ratio:1;border-radius:50%;filter:blur(40px);opacity:.30;pointer-events:none}
   .mundo-card.casual::after{background:#E24FA5}
   .mundo-card.date::after{background:#A855F7}
   .mundo-card .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
@@ -135,6 +196,12 @@
   .mundo-card li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--grad);margin-top:9px}
   .mundo-card .frase{color:var(--texto);font-size:18px;font-weight:500}
   @media (max-width:640px){.mundo-card{padding:24px}.mundo-card h3{font-size:26px}}
+  .regras{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+  .regras>*{min-width:0}
+  @media (max-width:900px){.regras{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.regras{grid-template-columns:1fr}}
+  .regras p{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:14px 16px;font-size:15px;color:var(--sub)}
+  .regras p b{color:var(--texto);display:block;margin-bottom:2px}
   .priv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .priv>*{min-width:0}
   @media (max-width:900px){.priv{grid-template-columns:1fr 1fr}}
@@ -151,24 +218,56 @@
   .gente>*{min-width:0}
   @media (max-width:860px){.gente{grid-template-columns:1fr}}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{background:var(--sup);border:1px solid var(--borda);border-radius:999px;padding:8px 14px;font-size:14px;color:#C6BCCE}
+  .chip{background:var(--sup);border:1px solid var(--borda);border-radius:999px;padding:8px 14px;font-size:14px;color:#CDC3D6}
   .chip.on{background:rgba(184,114,249,.85);color:#140F1A;font-weight:600;border-color:transparent}
-  .cta{border-radius:28px;background:var(--sup);border:1px solid var(--borda);padding:48px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;position:relative;overflow:hidden}
-  .cta>*{min-width:0}
-  .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 100% 50%,rgba(168,85,247,.25),transparent 70%);pointer-events:none}
+
+  /* lista de espera */
+  .cta{border-radius:28px;background:var(--sup);border:1px solid var(--borda);padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;position:relative;overflow:hidden}
+  .cta>*{min-width:0;position:relative}
+  .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 100% 50%,rgba(168,85,247,.22),transparent 70%);pointer-events:none}
   @media (max-width:760px){.cta{grid-template-columns:1fr;padding:28px 22px}}
   .cta h2{font-size:clamp(26px,3.6vw,38px)}
-  .cta .acoes{display:grid;gap:12px;justify-items:start;position:relative}
-  .cta .lojas{display:flex;gap:10px;flex-wrap:wrap;color:var(--sub);font-size:14px;align-items:center}
+  .form{display:grid;gap:14px}
+  .form label.l{font-size:14px;font-weight:600;color:var(--texto)}
+  .form input[type=email]{width:100%;min-height:52px;border-radius:14px;border:1.5px solid rgba(255,255,255,.14);background:#0E0C11;color:var(--texto);padding:0 16px;font:inherit;font-size:17px}
+  .form input[type=email]:focus{outline:2px solid var(--roxo);outline-offset:2px;border-color:transparent}
+  .form input[aria-invalid="true"]{border-color:var(--erro)}
+  fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+  legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
+  .opcoes{display:flex;gap:8px;flex-wrap:wrap}
+  .opcoes label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.14);background:#0E0C11;cursor:pointer;font-size:15px}
+  .opcoes input{accent-color:#B872F9;width:18px;height:18px;margin:0}
+  .opcoes label:has(input:checked){border-color:var(--roxo);background:rgba(184,114,249,.14)}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--sub);cursor:pointer;min-height:44px}
+  .consent input{accent-color:#B872F9;width:18px;height:18px;margin:3px 0 0;flex:none}
+  .consent a{color:var(--lilas);text-decoration:underline;text-underline-offset:2px}
+  .form .msg{font-size:14px;min-height:1.4em}
+  .form .msg.erro{color:var(--erro)}
+  .form .msg.ok{color:var(--ok);font-weight:600;font-size:16px}
+  .form .msg a{text-decoration:underline;text-underline-offset:2px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .pronto{display:grid;gap:10px;padding:18px 20px;border-radius:16px;background:rgba(139,224,176,.08);border:1px solid rgba(139,224,176,.28)}
+  .pronto b{font-size:18px;color:var(--texto)}
+  .pronto p{color:var(--sub);font-size:15px}
+  .lojas{display:flex;gap:10px;flex-wrap:wrap;color:var(--sub);font-size:14px;align-items:center}
   .lojas span{border:1px solid var(--borda);border-radius:10px;padding:8px 12px}
-  footer{border-top:1px solid var(--borda);padding:40px 0 56px;color:var(--sub);font-size:14px}
+
+  /* modal */
+  dialog.modal{border:1px solid var(--borda);border-radius:24px;background:var(--sup);color:var(--texto);padding:0;width:min(560px,calc(100% - 32px));box-shadow:0 40px 100px rgba(0,0,0,.7)}
+  dialog.modal::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
+  .modal-in{padding:28px 24px 24px;display:grid;gap:16px;position:relative}
+  .modal-in h2{font-size:26px;padding-right:48px}
+  .fechar{position:absolute;right:12px;top:12px;min-width:44px;min-height:44px;border-radius:999px;border:0;background:transparent;color:var(--sub);font-size:22px;cursor:pointer;font-family:inherit}
+  .fechar:hover{color:var(--texto);background:rgba(255,255,255,.06)}
+
+  footer{border-top:1px solid var(--borda);padding:40px 0 56px;color:var(--sub);font-size:15px}
   footer .wrap{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
   footer .wrap>*{min-width:0}
   @media (max-width:640px){footer .wrap{grid-template-columns:1fr}}
-  footer .links{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+  footer .links{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}
+  footer .links a,footer .links span{display:inline-flex;align-items:center;min-height:44px}
   footer .links a:hover{color:var(--texto)}
-  footer .links .breve{color:var(--fraco);border:1px dashed rgba(255,255,255,.14);border-radius:8px;padding:3px 8px;font-size:13px}
-  footer .mini{color:var(--fraco);font-size:13px;margin-top:10px;max-width:44em}
+  footer .mini{color:var(--fraco);font-size:14px;margin-top:10px;max-width:44em}
 
   /* micro-animações — só para quem não pediu menos movimento */
   @media (prefers-reduced-motion:no-preference){
@@ -177,8 +276,10 @@
     .hero-copy>*{opacity:0;transform:translateY(10px);animation:sobe .6s var(--ease) forwards}
     .hero-copy>*:nth-child(1){animation-delay:.05s}.hero-copy>*:nth-child(2){animation-delay:.12s}.hero-copy>*:nth-child(3){animation-delay:.2s}.hero-copy>*:nth-child(4){animation-delay:.28s}.hero-copy>*:nth-child(5){animation-delay:.36s}
     .phone{animation:flutua 7s ease-in-out infinite}
+    .tela{animation:aparece .35s var(--ease)}
     @keyframes sobe{to{opacity:1;transform:none}}
     @keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @keyframes aparece{from{opacity:0}to{opacity:1}}
   }
 </style>
 </head>
@@ -189,10 +290,16 @@
   <defs>
     <linearGradient id="pet-rosa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E24FA5"/><stop offset="1" stop-color="#B84CA6"/></linearGradient>
     <linearGradient id="pet-roxa" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9B54DA"/><stop offset="1" stop-color="#7A3F92"/></linearGradient>
+    <linearGradient id="laco-rosa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E24FA5" stop-opacity="0"/><stop offset=".3" stop-color="#E24FA5"/><stop offset=".7" stop-color="#E24FA5"/><stop offset="1" stop-color="#E24FA5" stop-opacity="0"/></linearGradient>
+    <linearGradient id="laco-roxo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A855F7" stop-opacity="0"/><stop offset=".3" stop-color="#A855F7"/><stop offset=".7" stop-color="#A855F7"/><stop offset="1" stop-color="#A855F7" stop-opacity="0"/></linearGradient>
     <path id="pet" d="M18.7 98.8C18.0 98.2 16.8 97.0 15.9 96.3C-1.5 80.6 -4.7 56.3 7.7 33.1C13.3 22.5 24.4 8.9 33.7 1.1L35.0 0.0L35.5 1.8C42.5 25.7 38.6 58.8 25.3 89.3C23.2 94.0 20.3 100.0 20.1 100.0C20.1 100.0 19.4 99.5 18.7 98.8Z"/>
     <symbol id="petalas" viewBox="8 0 44 200">
       <use href="#pet" transform="translate(10.5,0)" fill="url(#pet-rosa)"/>
       <use href="#pet" transform="rotate(180 30 100) translate(10.5,0)" fill="url(#pet-roxa)"/>
+    </symbol>
+    <symbol id="divisor-laco" viewBox="0 0 160 28">
+      <path class="a" stroke="#E24FA5" d="M4 20 C 40 20, 50 8, 80 8 S 120 20, 156 20"/>
+      <path class="b" stroke="#A855F7" d="M4 8 C 40 8, 50 20, 80 20 S 120 8, 156 8"/>
     </symbol>
   </defs>
 </svg>
@@ -204,51 +311,119 @@
       <a href="#casual-date">Os dois lados</a>
       <a href="#privacidade">Privacidade</a>
       <a href="#gente">Feito pra gente</a>
-      <a href="#avise">Me avisa</a>
+      <a href="#acesso">Acesso antecipado</a>
     </nav>
-    <a class="btn btn-grad btn-sm" href="#avise">Me avisa</a>
+    <button class="btn btn-grad btn-sm js-abrir" type="button">Quero acesso antecipado</button>
   </div>
 </header>
 
 <main id="conteudo">
 <section class="hero" aria-labelledby="titulo">
+  <svg class="laco" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="a" d="M-40 420 C 260 380, 340 170, 600 300 S 940 110, 1240 200"/>
+    <path class="b" d="M-40 230 C 260 270, 340 470, 600 340 S 940 530, 1240 440"/>
+  </svg>
   <div class="wrap">
     <div class="hero-copy">
       <span class="mundos-pill"><span class="dot"></span><b>Vers Casual</b> · <b>Vers Date</b><span class="resto"> — num app só</span></span>
       <h1 id="titulo">Você é <span class="grad-text">muitas vontades</span>. Agora tem um app à altura.</h1>
-      <p class="sub">O Vers é o app de encontros LGBTQIA+ feito no Brasil que entende uma coisa simples: a gente não é uma coisa só. Tem dia de querer leveza. Tem dia de querer alguém pra ficar. E não existe versão errada de você.</p>
+      <p class="sub">O Vers é um app de encontros LGBTQIA+ feito no Brasil com dois lados que não se misturam. <b>Casual</b> quando você quer explorar. <b>Date</b> quando quer conhecer alguém com mais intenção. Você troca quando quiser.</p>
       <div class="hero-cta">
-        <a class="btn btn-grad" href="#avise">Me avisa quando abrir</a>
+        <button class="btn btn-grad js-abrir" type="button">Quero acesso antecipado</button>
         <a class="btn btn-ghost" href="#casual-date">Os dois lados</a>
       </div>
       <p class="hero-note">Em breve · sem anúncios · sem rastreador · 18+</p>
     </div>
-    <div class="phone-wrap" aria-hidden="true">
-      <div class="phone">
-        <div class="ilha"></div>
-        <div class="scr">
-          <span class="st">9:41</span>
-          <div class="barra"><div class="cab"><svg class="ico"><use href="#petalas"/></svg><span class="grad-text">vers</span></div></div>
-          <div class="miolo">
-            <h4>O que você tá a fim hoje?</h4>
-            <p class="ps">Amanhã pode ser outro.</p>
-            <div class="mundo sel"><span class="n">Vers Casual<span class="d">Explorar, curtir, conversar.</span></span><span class="chk"></span></div>
-            <div class="mundo"><span class="n">Vers Date<span class="d">Um perfil por vez, com calma.</span></span><span class="chk"></span></div>
-            <div class="nota"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Sua localização é aproximada (~1 km). Sempre.</div>
-            <div class="ir">Entrar</div>
+
+    <div class="demo">
+      <div class="phone-wrap">
+        <div class="phone" role="group" aria-roledescription="demonstração" aria-label="Telas do app Vers, desenhadas">
+          <div class="ilha" aria-hidden="true"></div>
+          <div class="scr">
+            <span class="st" aria-hidden="true">9:41</span>
+
+            <div class="tela" id="tela-1" role="tabpanel" aria-labelledby="pt-1">
+              <div class="barra"><div class="cab"><svg class="ico" aria-hidden="true"><use href="#petalas"/></svg><span class="grad-text">vers</span></div></div>
+              <div class="miolo" aria-hidden="true">
+                <h4>O que você tá a fim hoje?</h4>
+                <p class="ps">Amanhã pode ser outro.</p>
+                <div class="mundo sel"><span class="n">Vers Casual<span class="d">Explorar, curtir, conversar.</span></span><span class="chk"></span></div>
+                <div class="mundo"><span class="n">Vers Date<span class="d">Um perfil por vez, com calma.</span></span><span class="chk"></span></div>
+                <div class="nota"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Sua localização é aproximada (~1 km). Sempre.</div>
+                <div class="ir">Entrar</div>
+              </div>
+            </div>
+
+            <div class="tela" id="tela-2" role="tabpanel" aria-labelledby="pt-2" hidden>
+              <div class="barra"><div class="cab"><svg class="ico" aria-hidden="true"><use href="#petalas"/></svg><span class="grad-text">vers</span></div><span class="lado"><b>Casual</b><span>·</span><span>Date</span></span></div>
+              <div class="miolo" aria-hidden="true">
+                <div class="filtros"><span class="on">Perto</span><span>Online</span><span>Filtros</span></div>
+                <div class="grade">
+                  <div class="tile"><i></i><span class="pt"></span><s>Lucas <em>350 m</em></s></div>
+                  <div class="tile"><i></i><s>Rafa <em>600 m</em></s></div>
+                  <div class="tile anon"><i></i><s>Anônimo <em>900 m</em></s></div>
+                  <div class="tile"><i></i><span class="pt"></span><s>Théo <em>1 km</em></s></div>
+                  <div class="tile"><i></i><s>Bruno <em>1 km</em></s></div>
+                  <div class="tile"><i></i><s>Duda <em>2 km</em></s></div>
+                  <div class="tile"><i></i><s>Nico <em>2 km</em></s></div>
+                  <div class="tile anon"><i></i><s>Anônimo <em>3 km</em></s></div>
+                  <div class="tile"><i></i><s>Gabi <em>3 km</em></s></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tela" id="tela-3" role="tabpanel" aria-labelledby="pt-3" hidden>
+              <div class="barra"><div class="cab"><svg class="ico" aria-hidden="true"><use href="#petalas"/></svg><span class="grad-text">vers</span></div><span class="lado"><span>Casual</span><span>·</span><b>Date</b></span></div>
+              <div class="miolo" aria-hidden="true">
+                <div class="foto"><span class="nm">Rafael, 31<em>a 2 km · dia bom pra um date: sábado</em></span></div>
+                <span class="basico">O básico</span>
+                <div class="campos">
+                  <div><small>Pronomes</small>Ele/Dele</div>
+                  <div><small>Orientação</small>Gay</div>
+                  <div><small>Conhecer onde</small>Café, cinema</div>
+                  <div><small>Busca</small>Alguém pra conhecer</div>
+                </div>
+                <div class="acoes-date"><span>Passar</span><span class="c">Curtir</span></div>
+              </div>
+            </div>
+
+            <div class="tela" id="tela-4" role="tabpanel" aria-labelledby="pt-4" hidden>
+              <div class="barra"><div class="cab"><svg class="ico" aria-hidden="true"><use href="#petalas"/></svg><span class="grad-text">vers</span></div></div>
+              <div class="miolo" aria-hidden="true">
+                <h4>Privacidade</h4>
+                <p class="ps">Cada informação com a própria trava.</p>
+                <div class="lin"><span>Modo Anônimo<small>Você vê, ninguém te vê</small></span><span class="tg on"></span></div>
+                <div class="lin"><span>Mostrar idade<small>no perfil</small></span><span class="tg on"></span></div>
+                <div class="lin"><span>Mostrar religião<small>no perfil</small></span><span class="tg"></span></div>
+                <div class="lin"><span>Mostrar distância<small>arredondada, ~1 km</small></span><span class="tg on"></span></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+      <div class="ctl">
+        <button type="button" class="js-ant" aria-label="Tela anterior">‹</button>
+        <ul class="pontos" role="tablist" aria-label="Telas do app">
+          <li><button type="button" role="tab" id="pt-1" aria-controls="tela-1" aria-selected="true"><i></i><span class="vis-oculto">Escolha do lado</span></button></li>
+          <li><button type="button" role="tab" id="pt-2" aria-controls="tela-2" aria-selected="false" tabindex="-1"><i></i><span class="vis-oculto">Vers Casual: grade por proximidade</span></button></li>
+          <li><button type="button" role="tab" id="pt-3" aria-controls="tela-3" aria-selected="false" tabindex="-1"><i></i><span class="vis-oculto">Vers Date: um perfil por vez</span></button></li>
+          <li><button type="button" role="tab" id="pt-4" aria-controls="tela-4" aria-selected="false" tabindex="-1"><i></i><span class="vis-oculto">Privacidade: Modo Anônimo e travas</span></button></li>
+        </ul>
+        <button type="button" class="js-prox" aria-label="Próxima tela">›</button>
+      </div>
+      <p class="legenda" aria-live="polite">Tela 1 de 4 · O que você tá a fim hoje?</p>
     </div>
   </div>
 </section>
+
+<div class="divisor" aria-hidden="true"><svg><use href="#divisor-laco"/></svg></div>
 
 <section id="casual-date" aria-labelledby="t-mundos">
   <div class="wrap">
     <div class="sec-head rev">
       <span class="eyebrow">Dois lados, nenhum acima do outro</span>
       <h2 id="t-mundos">O que você tá a fim hoje? Amanhã pode ser outro.</h2>
-      <p class="sub">Por isso o Vers tem dois lados. O <b>Vers Casual</b>: discreto, direto, pra todos os gostos. O <b>Vers Date</b>: pra quando o que você quer é compromisso. Os dois no mesmo app, separados de verdade — o que acontece num não aparece no outro — e você troca quando quiser, sem explicar nada a ninguém.</p>
+      <p class="sub">Por isso o Vers tem dois lados. O <b>Vers Casual</b>: discreto, direto, pra todos os gostos. O <b>Vers Date</b>: pra quando você quer conhecer alguém com mais intenção. Os dois no mesmo app, separados de verdade — e você troca quando quiser, sem explicar nada a ninguém.</p>
     </div>
     <div class="dois">
       <article class="mundo-card casual rev">
@@ -263,7 +438,7 @@
         </ul>
       </article>
       <article class="mundo-card date rev">
-        <span class="tag">Pra quando você quer compromisso</span>
+        <span class="tag">Pra conhecer alguém com mais intenção</span>
         <h3>Vers Date</h3>
         <p class="frase">Um perfil por vez, com calma.</p>
         <ul>
@@ -274,15 +449,23 @@
         </ul>
       </article>
     </div>
+    <div class="regras rev">
+      <p><b>Mesmo app</b>Casual e Date moram juntos. Uma conta, dois lados.</p>
+      <p><b>Não se misturam</b>Perfil, curtidas e conversas de um lado não aparecem do outro.</p>
+      <p><b>Troca quando quiser</b>Hoje um, amanhã o outro. Sem explicar nada a ninguém.</p>
+      <p><b>Nenhum acima do outro</b>Não existe lado certo. Existe o que você quer hoje.</p>
+    </div>
   </div>
 </section>
+
+<div class="divisor" aria-hidden="true"><svg><use href="#divisor-laco"/></svg></div>
 
 <section id="privacidade" aria-labelledby="t-priv">
   <div class="wrap">
     <div class="sec-head rev">
       <span class="eyebrow">Privacidade em primeiro lugar</span>
       <h2 id="t-priv">Privacidade não é recurso. É respeito.</h2>
-      <p class="sub">Aqui você se mostra na medida que quiser, só pra quem quiser. Cada informação tem a própria trava, e nada sai do seu celular sem você saber.</p>
+      <p class="sub">Aqui você se mostra na medida que quiser, só pra quem quiser. Cada informação tem a própria trava — e nada fica público sem você escolher.</p>
     </div>
     <div class="priv">
       <article class="rev">
@@ -299,26 +482,28 @@
       <article class="rev">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
         <h3>Localização aproximada</h3>
-        <p>Sua posição é arredondada pra ~1 km antes de sair do celular. Ninguém vê sua rua.</p>
+        <p>Quem te vê, vê uma posição arredondada — cerca de 1 km. Ninguém vê sua rua.</p>
       </article>
       <article class="rev">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l14.14 14.14"/></svg></div>
         <h3>Bloqueio e denúncia a dois toques</h3>
-        <p>Em qualquer perfil e em qualquer conversa. Quem você bloqueia some — e nunca fica sabendo.</p>
+        <p>Em qualquer perfil e em qualquer conversa. Quem você bloqueia some da sua tela — e não recebe aviso.</p>
       </article>
       <article class="rev">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
-        <h3>Suas fotos, no seu cofre</h3>
-        <p>Só a foto que você subiu aparece. Você enquadra, escolhe o que mostra, e ninguém vê a original.</p>
+        <h3>Sua foto, do seu jeito</h3>
+        <p>Só a foto que você escolher aparece, enquadrada como você quiser. Sem foto de rosto obrigatória no Casual.</p>
       </article>
       <article class="rev">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
         <h3>Chega de comercial no meio do caminho</h3>
-        <p>Você abre um perfil e vê o perfil — não um anúncio de jogo. O Vers não vende sua atenção nem seus dados: sem propaganda, sem rastreador, nem no app nem neste site.</p>
+        <p>Você abre um perfil e vê o perfil — não um anúncio de jogo. Sem propaganda, sem venda de dados, sem rastreador de anunciante — nem no app, nem neste site.</p>
       </article>
     </div>
   </div>
 </section>
+
+<div class="divisor" aria-hidden="true"><svg><use href="#divisor-laco"/></svg></div>
 
 <section id="gente" aria-labelledby="t-gente">
   <div class="wrap gente">
@@ -336,18 +521,18 @@
   </div>
 </section>
 
-<section id="avise" aria-labelledby="t-avise">
+<div class="divisor" aria-hidden="true"><svg><use href="#divisor-laco"/></svg></div>
+
+<section id="acesso" aria-labelledby="t-acesso">
   <div class="wrap">
     <div class="cta rev">
       <div class="sec-head" style="margin:0">
-        <span class="eyebrow">Vem aí</span>
-        <h2 id="t-avise">Quer ser das primeiras pessoas a entrar?</h2>
-        <p class="sub">Manda um oi. A gente te avisa quando o Vers abrir as portas — sem spam, sem lista vendida, sem enrolação.</p>
-      </div>
-      <div class="acoes">
-        <a class="btn btn-grad" href="mailto:hello@versdate.com?subject=Me%20avisa%20quando%20o%20Vers%20lan%C3%A7ar&body=Oi!%20Quero%20ser%20avisado%20no%20lan%C3%A7amento%20do%20Vers.">Me avisa quando abrir</a>
+        <span class="eyebrow">Acesso antecipado</span>
+        <h2 id="t-acesso">Quer ser das primeiras pessoas a entrar?</h2>
+        <p class="sub">Deixa seu e-mail. A gente te avisa quando o Vers abrir as portas — sem spam, sem lista vendida, sem enrolação.</p>
         <div class="lojas"><span>iPhone primeiro</span><span>Android depois</span></div>
       </div>
+      <div class="form-slot" data-form></div>
     </div>
   </div>
 </section>
@@ -360,25 +545,192 @@
       <p class="mini">Vers é um app de encontros para pessoas LGBTQIA+, feito no Brasil. Para maiores de 18 anos. © 2026 Vers.</p>
     </div>
     <div class="links">
-      <a href="https://versapp.github.io/vers-legal/termos-de-uso.html">Termos de Uso</a>
-      <a href="https://versapp.github.io/vers-legal/politica-de-privacidade.html">Política de Privacidade</a>
-      <a href="mailto:hello@versdate.com">hello@versdate.com</a>
-      <span class="breve" aria-label="Instagram em breve">Instagram · em breve</span>
+      <a href="/termos">Termos de Uso</a>
+      <a href="/privacidade">Política de Privacidade</a>
+      <span>hello@versdate.com</span>
     </div>
   </div>
 </footer>
 
+<dialog class="modal" id="modal" aria-labelledby="t-modal">
+  <div class="modal-in">
+    <button type="button" class="fechar js-fechar" aria-label="Fechar">×</button>
+    <h2 id="t-modal">Quero acesso antecipado</h2>
+    <p class="sub" style="font-size:15px">Deixa seu e-mail e a gente te avisa quando o Vers abrir. Sem spam, sem lista vendida.</p>
+    <div class="form-slot" data-form></div>
+  </div>
+</dialog>
+
+<template id="tpl-form">
+  <form class="form" novalidate>
+    <div>
+      <label class="l" for="__email">Seu e-mail</label>
+      <input type="email" id="__email" name="email" autocomplete="email" inputmode="email" required placeholder="voce@exemplo.com" style="margin-top:6px" aria-describedby="__msg">
+    </div>
+    <fieldset>
+      <legend>Onde você vai usar?</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="plataforma" value="iphone" required>iPhone</label>
+        <label><input type="radio" name="plataforma" value="android">Android</label>
+        <label><input type="radio" name="plataforma" value="os-dois">Os dois</label>
+      </div>
+    </fieldset>
+    <label class="consent"><input type="checkbox" name="consentimento" required><span>Topo receber o aviso de lançamento por e-mail. Dá pra sair da lista quando quiser. <a href="/privacidade">Política de Privacidade</a>.</span></label>
+    <label class="hp" aria-hidden="true">Não preencha<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label>
+    <p class="msg" id="__msg" role="status" aria-live="polite"></p>
+    <button class="btn btn-grad" type="submit">Quero acesso antecipado</button>
+  </form>
+</template>
+
 <script>
-  // revela as seções ao rolar; sem dependências; respeita quem pediu menos movimento
-  (function(){
-    var pede=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-    var els=document.querySelectorAll('.rev');
-    if(pede||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
-    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
-    els.forEach(function(e){io.observe(e)});
-  })();
+(function(){
+  'use strict';
+
+  // ── onde os cadastros são guardados ────────────────────────────────────
+  // Firestore do próprio Vers (projeto vers-app-83ed4), coleção `lista_espera`,
+  // via API REST — sem SDK, sem rastreador. A chave abaixo é a chave pública
+  // do Firebase (é normal ela aparecer no site); quem manda é a REGRA do
+  // Firestore, que só permite CRIAR documentos com este formato exato.
+  var FIRESTORE = 'https://firestore.googleapis.com/v1/projects/vers-app-83ed4/databases/(default)/documents/lista_espera';
+  var CHAVE = 'AIzaSyCqSEyCMUcXhepaSUZByv-y1BYg6JR9EMY';
+
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // ── revela as seções ao rolar ──────────────────────────────────────────
+  var els = document.querySelectorAll('.rev');
+  if (reduz || !('IntersectionObserver' in window)) {
+    els.forEach(function(e){ e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    els.forEach(function(e){ io.observe(e); });
+  }
+
+  // ── demonstração: 4 telas, sem autoplay; clique, toque e teclado ───────
+  var abas = Array.prototype.slice.call(document.querySelectorAll('.pontos [role=tab]'));
+  var telas = abas.map(function(a){ return document.getElementById(a.getAttribute('aria-controls')); });
+  var legenda = document.querySelector('.legenda');
+  var nomes = ['O que você tá a fim hoje?', 'Vers Casual — grade por proximidade', 'Vers Date — um perfil por vez', 'Privacidade — Modo Anônimo e travas'];
+  var atual = 0;
+  function mostra(i, foca){
+    atual = (i + abas.length) % abas.length;
+    abas.forEach(function(a, k){
+      var on = k === atual;
+      a.setAttribute('aria-selected', on ? 'true' : 'false');
+      a.tabIndex = on ? 0 : -1;
+      telas[k].hidden = !on;
+    });
+    legenda.textContent = 'Tela ' + (atual + 1) + ' de ' + abas.length + ' · ' + nomes[atual];
+    if (foca) abas[atual].focus();
+  }
+  abas.forEach(function(a, k){
+    a.addEventListener('click', function(){ mostra(k); });
+    a.addEventListener('keydown', function(ev){
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') { ev.preventDefault(); mostra(atual + 1, true); }
+      if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') { ev.preventDefault(); mostra(atual - 1, true); }
+      if (ev.key === 'Home') { ev.preventDefault(); mostra(0, true); }
+      if (ev.key === 'End') { ev.preventDefault(); mostra(abas.length - 1, true); }
+    });
+  });
+  document.querySelector('.js-ant').addEventListener('click', function(){ mostra(atual - 1); });
+  document.querySelector('.js-prox').addEventListener('click', function(){ mostra(atual + 1); });
+  // toque: arrastar para o lado troca de tela
+  var fone = document.querySelector('.phone'), x0 = null;
+  fone.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, { passive: true });
+  fone.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) mostra(atual + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // ── formulário de lista de espera (um molde, duas instâncias) ──────────
+  var tpl = document.getElementById('tpl-form');
+  var n = 0;
+  function montaForm(slot){
+    n += 1;
+    var frag = tpl.content.cloneNode(true);
+    var form = frag.querySelector('form');
+    // ids únicos por instância, para os labels apontarem certo
+    form.querySelectorAll('[id^="__"],[for^="__"],[aria-describedby^="__"]').forEach(function(el){
+      ['id','for','aria-describedby'].forEach(function(at){
+        var v = el.getAttribute(at); if (v && v.indexOf('__') === 0) el.setAttribute(at, v.replace('__', 'f' + n + '-'));
+      });
+    });
+    slot.appendChild(frag);
+    var email = form.querySelector('input[type=email]');
+    var msg = form.querySelector('.msg');
+    var botao = form.querySelector('button[type=submit]');
+    var hp = form.querySelector('input[name=site_web]');
+
+    function erro(t){ msg.className = 'msg erro'; msg.innerHTML = t; }
+    function limpa(){ msg.className = 'msg'; msg.textContent = ''; email.removeAttribute('aria-invalid'); }
+    email.addEventListener('input', limpa);
+
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      limpa();
+      var valor = (email.value || '').trim().toLowerCase();
+      var plat = form.querySelector('input[name=plataforma]:checked');
+      var ok = form.querySelector('input[name=consentimento]').checked;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor) || valor.length > 120) {
+        email.setAttribute('aria-invalid', 'true'); email.focus();
+        return erro('Esse e-mail não parece certo. Confere se tem o @ e o ponto — tipo <b>voce@exemplo.com</b>.');
+      }
+      if (!plat) return erro('Marca onde você vai usar: iPhone, Android ou os dois.');
+      if (!ok) return erro('Precisa marcar que topa receber o aviso — é assim que a gente pode te escrever.');
+      if (hp.value) { sucesso(); return; } // robô preencheu o campo escondido: não salva
+      botao.disabled = true; botao.setAttribute('aria-busy', 'true');
+      var rotulo = botao.textContent; botao.textContent = 'Enviando…';
+
+      var corpo = { fields: {
+        email: { stringValue: valor },
+        plataforma: { stringValue: plat.value },
+        consentimento: { booleanValue: true },
+        origem: { stringValue: 'vers.love' },
+        criadoEm: { timestampValue: new Date().toISOString() }
+      } };
+      fetch(FIRESTORE + '?key=' + CHAVE, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo)
+      }).then(function(r){
+        if (!r.ok) throw new Error('http ' + r.status);
+        sucesso();
+      }).catch(function(){
+        erro('Não consegui salvar agora. Tenta de novo em instantes — a gente já está cuidando disso.');
+      }).then(function(){
+        botao.disabled = false; botao.removeAttribute('aria-busy'); botao.textContent = rotulo;
+      });
+    });
+
+    function sucesso(){
+      var caixa = document.createElement('div');
+      caixa.className = 'pronto'; caixa.setAttribute('role', 'status'); caixa.setAttribute('aria-live', 'polite'); caixa.tabIndex = -1;
+      caixa.innerHTML = '<b>Pronto. Quando o Vers abrir, você vai saber primeiro.</b><p>Guardamos só o seu e-mail e a plataforma. Nada de spam.</p>';
+      form.replaceWith(caixa);
+      caixa.focus();
+    }
+  }
+  document.querySelectorAll('[data-form]').forEach(montaForm);
+
+  // ── modal acessível (um clique só, de qualquer botão) ──────────────────
+  var modal = document.getElementById('modal');
+  var quemAbriu = null;
+  function abre(ev){
+    quemAbriu = ev.currentTarget;
+    if (typeof modal.showModal === 'function') {
+      modal.showModal();
+      var primeiro = modal.querySelector('input[type=email], .pronto');
+      if (primeiro) primeiro.focus();
+    } else {
+      location.hash = '#acesso';
+    }
+  }
+  function fecha(){ modal.close(); }
+  document.querySelectorAll('.js-abrir').forEach(function(b){ b.addEventListener('click', abre); });
+  document.querySelectorAll('.js-fechar').forEach(function(b){ b.addEventListener('click', fecha); });
+  modal.addEventListener('click', function(e){ if (e.target === modal) fecha(); }); // clique no fundo escuro
+  modal.addEventListener('close', function(){ if (quemAbriu && quemAbriu.focus) quemAbriu.focus(); });
+})();
 </script>
 </body>
 </html>
