@@ -164,13 +164,13 @@ a{color:inherit}button,input{font:inherit;color:inherit}img{display:block;max-wi
 <figure class="cart" id="cart"><img src="site/img/priv.webp" alt="Rapaz de cabelo cacheado sorrindo, foto de exemplo de um perfil">
 <svg class="q" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><use class="a" href="#fa"/><use class="z" href="#fb"/><defs><path id="fa" d="M-40-40H112C104 10 84 78-14 168L-40 168Z" fill="#EE6AB5"/><path id="fb" d="M140 168H-14C-4 116 22 46 112-40L140-40Z" fill="#6D2BB8"/></defs></svg>
 <dl><dt>Théo<span id="oI">, 28</span></dt><dd><span id="oO">Bissexual</span><span id="oD">a cerca de 1 km</span><span>Ele/Dele</span></dd></dl><figcaption class="oc">Você vê.<br>Ninguém te vê.</figcaption></figure>
-<div class="tr"><p>Cada informação tem a própria trava, e nada fica público sem você escolher. Experimenta no perfil de exemplo.</p>
+<div class="tr"><p>Idade, gênero, orientação e distância têm trava própria. O resto só aparece se você preencher. Experimenta no perfil de exemplo.</p>
 <label for="tA"><span>Modo Anônimo<small>Navega sem aparecer. Você decide pra quem se revelar.</small></span><input type="checkbox" role="switch" id="tA"></label>
 <label for="tI"><span>Mostrar idade</span><input type="checkbox" role="switch" id="tI" checked></label>
 <label for="tO"><span>Mostrar orientação</span><input type="checkbox" role="switch" id="tO" checked></label>
 <label for="tD"><span>Mostrar distância</span><input type="checkbox" role="switch" id="tD" checked></label></div>
 </div>
-<div class="tres"><div><h3>Localização aproximada</h3><p>Quem te vê, vê uma posição arredondada, de cerca de 1 km. Ninguém vê sua rua.</p></div><div><h3>Bloqueio e denúncia a dois toques</h3><p>Em qualquer perfil e em qualquer conversa. Quem você bloqueia some da sua tela e não recebe aviso.</p></div><div><h3>Sua foto, do seu jeito</h3><p>Só aparece a foto que você escolher. No Casual, foto de rosto não é obrigatória.</p></div></div>
+<div class="tres"><div><h3>Localização aproximada</h3><p>Quem te vê recebe só a distância arredondada, nunca menos de 400 m. Seu perfil não mostra onde você está no mapa.</p></div><div><h3>Bloqueio e denúncia a dois toques</h3><p>Em qualquer perfil e em qualquer conversa. Quem você bloqueia some da sua tela e não recebe aviso.</p></div><div><h3>Sua foto, do seu jeito</h3><p>Só aparece a foto que você escolher. No Casual, foto de rosto não é obrigatória.</p></div></div>
 </section>
 
 <style>
@@ -282,7 +282,7 @@ const capa=(agora,p)=>{
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
 
 // Perfis de exemplo do Casual
-const pf=[['t2','Lucas','350 m',1],['t5','Rafa','600 m'],[0,'Anônimo','900 m'],['t3','Théo','1 km'],['t6','Bruno','1 km',1],['t1','Nico','2 km'],['t7','Caio','2 km'],[0,'Anônimo','3 km'],['t4','Davi','3 km'],['t8','Igor','4 km'],['t5','Léo','4 km',1],['t2','Ravi','5 km']].slice(0,12);
+const pf=[['t2','Lucas','400 m',1],['t5','Rafa','600 m'],[0,'Anônimo','900 m'],['t3','Théo','1 km'],['t6','Bruno','1 km',1],['t1','Nico','2 km'],['t7','Caio','2 km'],[0,'Anônimo','3 km'],['t4','Davi','3 km'],['t8','Igor','4 km'],['t5','Léo','4 km',1],['t2','Ravi','5 km']].slice(0,12);
 $('grd').innerHTML=pf.map(([f,n,d,g])=>`<div class="${f?'':'an'}" ${f?`style="background-image:url(site/img/${f}.webp)"`:''}>${f?'':'<svg class="p"><use href="#lg"/></svg>'}${g?'<svg><use href="#fg"/></svg>':''}<span>${n}<small>${d}</small></span></div>`).join('');
 
 // A maré: uma posição só, a da rolagem
